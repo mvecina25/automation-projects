@@ -11,10 +11,8 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Parameters;
 
-import io.github.bonigarcia.wdm.FirefoxDriverManager;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
-import static io.github.bonigarcia.wdm.DriverManagerType.FIREFOX;
 
 public class TestBaseSetup extends InitializeLogging{
 	
@@ -98,7 +96,7 @@ public class TestBaseSetup extends InitializeLogging{
 		DesiredCapabilities capabilities = DesiredCapabilities.firefox();
 		capabilities.setCapability(FirefoxOptions.FIREFOX_OPTIONS, options2);
 		capabilities.setCapability("marionette", true);
-		FirefoxDriverManager.getInstance(FIREFOX).arch64().setup();
+		WebDriverManager.firefoxdriver().arch64().setup();
 		
 		// Initializing instance of firefox webdriver
 		WebDriver driver = new FirefoxDriver();
